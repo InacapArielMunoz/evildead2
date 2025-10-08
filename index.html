@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evil Dead 2 - Terror Demoníaco</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0f0a00 0%, #1a0000 50%, #0a0f00 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 0, 0, 0.2) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(0, 100, 0, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(80, 80, 0, 0.12) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.5;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.7;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.6;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.8;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #8b0000;
+            text-shadow: 
+                0 0 10px #8b0000,
+                0 0 20px #ff0000,
+                0 0 30px #8b0000,
+                0 0 40px #ff0000,
+                4px 4px 0px #000,
+                -2px -2px 0px #000;
+            margin-bottom: 10px;
+            animation: demonicGlow 2s ease-in-out infinite alternate;
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        @keyframes demonicGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #8b0000,
+                    0 0 20px #ff0000,
+                    0 0 30px #8b0000,
+                    4px 4px 0px #000,
+                    -2px -2px 0px #000;
+                transform: scale(1);
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #8b0000,
+                    0 0 30px #ff0000,
+                    0 0 40px #8b0000,
+                    0 0 50px #ff0000,
+                    0 0 60px #8b0000,
+                    4px 4px 0px #000,
+                    -2px -2px 0px #000;
+                transform: scale(1.02);
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .haunted-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+        }
+
+        .demon-icon {
+            font-size: 6rem;
+            animation: demonRise 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 25px rgba(139, 0, 0, 0.8));
+        }
+
+        .cabin-icon {
+            font-size: 5.5rem;
+            animation: cabinShake 4s ease-in-out infinite;
+        }
+
+        .chainsaw-icon {
+            font-size: 5rem;
+            animation: chainsawSpin 6s ease-in-out infinite;
+            color: #c0c0c0;
+        }
+
+        @keyframes demonRise {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 0.9;
+                filter: drop-shadow(0 0 25px rgba(139, 0, 0, 0.8));
+            }
+            25% { 
+                transform: translateY(-30px) rotate(-10deg) scale(1.15);
+                opacity: 1;
+                filter: drop-shadow(0 0 35px rgba(255, 0, 0, 1));
+            }
+            50% { 
+                transform: translateY(-15px) rotate(5deg) scale(1.08);
+                opacity: 0.95;
+                filter: drop-shadow(0 0 30px rgba(139, 0, 0, 0.9));
+            }
+            75% { 
+                transform: translateY(-35px) rotate(-15deg) scale(1.2);
+                opacity: 1;
+                filter: drop-shadow(0 0 40px rgba(255, 0, 0, 1));
+            }
+        }
+
+        @keyframes cabinShake {
+            0%, 85%, 100% { 
+                transform: rotate(0deg) scale(1);
+            }
+            5% { 
+                transform: rotate(-3deg) scale(1.05);
+            }
+            10% { 
+                transform: rotate(3deg) scale(1.03);
+            }
+            15% { 
+                transform: rotate(-2deg) scale(1.04);
+            }
+            20% { 
+                transform: rotate(2deg) scale(1.02);
+            }
+            25% { 
+                transform: rotate(0deg) scale(1);
+            }
+        }
+
+        @keyframes chainsawSpin {
+            0%, 90%, 100% { 
+                transform: rotate(0deg);
+            }
+            5% { 
+                transform: rotate(-15deg);
+            }
+            10% { 
+                transform: rotate(15deg);
+            }
+            15% { 
+                transform: rotate(-10deg);
+            }
+            20% { 
+                transform: rotate(0deg);
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.3rem;
+            color: #8b0000;
+            margin-top: 15px;
+            animation: necronomicon 4s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        @keyframes necronomicon {
+            0%, 100% {
+                opacity: 0.8;
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(139, 0, 0, 0.6);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(255, 0, 0, 0.9);
+                color: #ff0000;
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(139, 0, 0, 0.1);
+            border: 2px solid #4a0000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02) rotate(-1deg);
+            border-color: #8b0000;
+            box-shadow: 
+                0 10px 30px rgba(139, 0, 0, 0.5),
+                0 0 20px rgba(255, 0, 0, 0.3);
+        }
+
+        .info-card h3 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(139, 0, 0, 0.15);
+            border: 2px solid #8b0000;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #ff0000;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            text-shadow: 0 0 15px rgba(139, 0, 0, 0.6);
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .ash-note {
+            background: rgba(100, 50, 0, 0.2);
+            border: 2px solid #8b4513;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .ash-note h4 {
+            color: #d2691e;
+            margin-bottom: 10px;
+        }
+
+        .ash-note p {
+            color: #ccc;
+        }
+
+        .franchise-note {
+            background: rgba(0, 100, 0, 0.15);
+            border: 2px solid #228b22;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .franchise-note h4 {
+            color: #90ee90;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .franchise-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(139, 0, 0, 0.08);
+            border: 1px dashed #8b0000;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #ff0000;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            text-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #ff0000;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .haunted-scene {
+                flex-direction: column;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .demon-icon {
+                font-size: 4.5rem;
+            }
+
+            .cabin-icon {
+                font-size: 4rem;
+            }
+
+            .chainsaw-icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">EVIL DEAD 2</h1>
+            <p class="subtitle">Diabólico 2 (1987)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="haunted-scene">
+                <span class="demon-icon">👹</span>
+                <span class="cabin-icon">🛖</span>
+                <span class="chainsaw-icon">🪚</span>
+            </div>
+            <div class="warning-text">"Dead by Dawn!"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                Ash Williams regresa a la cabaña maldita en el bosque donde, al reproducir una grabación del Necronomicon Ex-Mortis (el Libro de los Muertos), desata nuevamente a los demonios Kandarian. Esta vez está completamente solo mientras las fuerzas demoníacas lo poseen parcialmente, obligándolo a cortar su propia mano poseída con una motosierra. La situación se vuelve aún más caótica cuando llegan nuevos visitantes a la cabaña: la hija del profesor que grabó el libro y sus acompañantes. Entre efectos especiales demenciales, humor negro hilarante y terror visceral, Ash debe luchar contra los deadites mientras su cordura se desmorona, culminando en un viaje inesperado a través del tiempo.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🎥 Información Técnica</h3>
+                <p><strong>Director:</strong> Sam Raimi</p>
+                <p><strong>Año:</strong> 1987</p>
+                <p><strong>Duración:</strong> 84 minutos</p>
+                <p><strong>Género:</strong> Terror / Comedia / Splatter</p>
+                <p><strong>Clasificación:</strong> R (Not Rated en su versión completa)</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★★☆</span>
+                    <span>7.7/10 IMDb</span>
+                </div>
+                <div class="ash-note">
+                    <h4>🪓 El Héroe Torpe</h4>
+                    <p>Evil Dead 2 transformó a Ash de víctima aterrorizada a héroe de acción cómico icónico</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Bruce Campbell</strong> - Ash Williams</li>
+                    <li><strong>Sarah Berry</strong> - Annie Knowby</li>
+                    <li><strong>Dan Hicks</strong> - Jake</li>
+                    <li><strong>Kassie Wesley DePaiva</strong> - Bobby Joe</li>
+                    <li><strong>Ted Raimi</strong> - Possessed Henrietta</li>
+                    <li><strong>Denise Bixler</strong> - Linda</li>
+                    <li><strong>Richard Domeier</strong> - Ed Getley</li>
+                    <li><strong>John Peaks</strong> - Professor Raymond Knowby (voz)</li>
+                </ul>
+                <div class="franchise-note">
+                    <h4>🎬 Película de Culto Definitiva</h4>
+                    <p>Considerada una obra maestra del terror-comedia y del género splatter</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🪚 La Obra Maestra de Sam Raimi</h3>
+                <p>
+                    "Evil Dead 2" es un tour de force cinematográfico que combina terror genuino con comedia física estilo Looney Tunes. Sam Raimi perfeccionó su estilo visual distintivo con ángulos de cámara imposibles, movimientos frenéticos y efectos prácticos innovadores. La película es esencialmente un remake/secuela de la primera, pero con un tono completamente diferente que abraza el absurdo. Bruce Campbell da una actuación legendaria como Ash, usando todo su cuerpo para crear comedia física mientras es torturado por fuerzas demoníacas. La escena de la "mano poseída" es icónica y ha sido homenajeada infinitas veces.
+                </p>
+                <p>
+                    <strong>Legado cinematográfico:</strong> Esta película estableció a Sam Raimi como un maestro del cine de género y lanzó la carrera de Bruce Campbell como ícono de culto. El éxito llevó a Army of Darkness (1992), una serie de TV "Ash vs Evil Dead" (2015-2018), y un remake en 2013. La franquicia Evil Dead es considerada una de las más influyentes en el cine de terror moderno, definiendo el subgénero de terror-comedia.
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🩸 Datos Curiosos</h4>
+            <p>
+                • Bruce Campbell fue golpeado, arrastrado, y torturado durante la filmación - muchas reacciones son reales<br>
+                • Se usaron más de 300 galones de sangre falsa durante la producción<br>
+                • La famosa escena del espejo fue filmada con un gemelo de Campbell actuando como su reflejo<br>
+                • Sam Raimi y su hermano Ted desarrollaron la "cámara shaky-cam" atándola a una tabla de madera<br>
+                • La cabaña fue construida especialmente en Carolina del Norte y fue destruida al final<br>
+                • Stephen King fue un gran fan y
